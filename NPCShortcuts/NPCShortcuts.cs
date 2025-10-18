@@ -29,8 +29,14 @@ namespace NPCShortcuts
         public Vector4 TextColor = new(1f, 1f, 1f, 1f);
         public Vector4 ShadowColor = new(0f, 0f, 0f, 1f);
 
+        private readonly Dictionary<string, NPC> _byName = new();
+        private readonly Dictionary<string, string> _pathToName = new();
+
         private string SettingsPath =>
             Path.Join(this.DllDirectory, "config", "NPCShortcuts.settings.json");
+
+        private string DbPath =>
+            Path.Join(this.DllDirectory, "config", "NPCShortcuts.npcs.json");
 
         public override void OnEnable(bool isGameOpened)
         {
@@ -44,6 +50,8 @@ namespace NPCShortcuts
                 }
             }
             catch { }
+
+            LoadNpcDb();
 
             _onAreaChange = CoroutineHandler.Start(OnAreaChange(), "", 0);
         }
@@ -68,6 +76,12 @@ namespace NPCShortcuts
         public override void DrawSettings()
         {
             ImGui.Checkbox("Enable##NPCS", ref Settings.Enable);
+            ImGui.SameLine();
+            if (ImGui.Button("Reload NPC DB##NPCS"))
+            {
+                LoadNpcDb();
+            }
+
             ImGui.Separator();
 
             if (ImGui.CollapsingHeader("Common Settings##NPCS_Common"))
@@ -92,6 +106,16 @@ namespace NPCShortcuts
                 {
                     this.Settings = new NPCShortcutsSettings();
                 }
+
+                if (_byName.Count > 0)
+                {
+                    ImGui.TextUnformatted($"DB Names: {_byName.Count}");
+                    ImGui.TextUnformatted($"DB Paths: {_pathToName.Count}");
+                }
+                else
+                {
+                    ImGui.TextColored(new Vector4(1, 0.6f, 0, 1), "NPC DB not loaded or empty.");
+                }
             }
         }
 
@@ -109,15 +133,8 @@ namespace NPCShortcuts
 
             if (!Core.Process.Foreground) return;
 
-            if (ig.GameUi.SkillTreeNodesUiElements.Count > 0)
-            {
-                return;
-            }
-
-            if (this.IsMenuOpen(ig))
-            {
-                return;
-            }
+            if (ig.GameUi.SkillTreeNodesUiElements.Count > 0) return;
+            if (this.IsMenuOpen(ig)) return;
 
             if (!TryGetWorldPosition(area.Player, out var playerWorld)) return;
 
@@ -132,10 +149,10 @@ namespace NPCShortcuts
                 totalAwake++;
                 var e = kv.Value;
                 if (e == null || !e.IsValid) continue;
-
                 if (string.IsNullOrEmpty(e.Path)) continue;
 
-                if (!NPCDatabase.NPCDictionary.TryGetValue(e.Path, out var info)) continue;
+                if (!_pathToName.TryGetValue(e.Path, out var name)) continue;
+                if (!_byName.TryGetValue(name, out var info)) continue;
 
                 if (!PassTargetableGate(e)) continue;
 
@@ -157,7 +174,6 @@ namespace NPCShortcuts
 
                 var anchor = new Vector2(screen.X, screen.Y - Settings.YOffsetPx);
 
-                // Shadow pass
                 if (Settings.DrawShadow)
                 {
                     var shadowCol = ImGuiHelper.Color(ShadowColor);
@@ -174,12 +190,10 @@ namespace NPCShortcuts
                             draw.AddText(lp + offset, shadowCol, txt);
                             x += sz.X;
                         }
-                        // advance to next line
-                        y += ImGui.GetFontSize(); // consistent line height
+                        y += ImGui.GetFontSize();
                     }
                 }
 
-                // Color pass
                 {
                     float y = 0f;
                     foreach (var segs in lines)
@@ -223,6 +237,51 @@ namespace NPCShortcuts
             }
         }
 
+        private void LoadNpcDb()
+        {
+            _byName.Clear();
+            _pathToName.Clear();
+
+            try
+            {
+                if (!File.Exists(DbPath))
+                    return;
+
+                var json = File.ReadAllText(DbPath);
+                var root = JsonConvert.DeserializeObject<NpcDbRoot>(json);
+                if (root?.NPCs == null) return;
+
+                foreach (var rec in root.NPCs)
+                {
+                    if (string.IsNullOrWhiteSpace(rec.Name)) continue;
+
+                    var npc = new NPC
+                    {
+                        Name = rec.Name,
+                        Ctrl = rec.Ctrl,
+                        Alt = rec.Alt,
+                        CtrlAlt = rec.CtrlAlt
+                    };
+
+                    _byName[rec.Name] = npc;
+
+                    if (rec.Paths != null)
+                    {
+                        foreach (var p in rec.Paths)
+                        {
+                            if (!string.IsNullOrWhiteSpace(p))
+                                _pathToName[p] = rec.Name;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                _byName.Clear();
+                _pathToName.Clear();
+            }
+        }
+
         private bool IsMenuOpen(InGameState inGame)
         {
             var largeMap = inGame.GameUi.LargeMap;
@@ -258,10 +317,6 @@ namespace NPCShortcuts
             return false;
         }
 
-        // Build multi-segment colored lines:
-        // - Ctrl line: entire line light blue.
-        // - Alt line: entire line yellow.
-        // - Ctrl+Alt line: "Ctrl" light blue, "+" default, "Alt" yellow, ": " default, description default.
         private static List<List<(string Text, Vector4 Color)>> BuildLinesColored(NPC info, NPCShortcutsSettings s)
         {
             var lines = new List<List<(string, Vector4)>>();
@@ -269,7 +324,7 @@ namespace NPCShortcuts
             var blue = new Vector4(0.6f, 0.8f, 1f, 1f);   // light blue
             var yellow = new Vector4(1f, 1f, 0.2f, 1f);   // yellow
             var white = new Vector4(1f, 1f, 1f, 1f);   // white
-            var green = new Vector4(0f, 1f, 0f, 1f);   // green
+            var green = new Vector4(0f, 0.8f, 0f, 1f);   // green
 
             if (s.ShowCtrl && !string.IsNullOrWhiteSpace(info.Ctrl))
             {
@@ -330,6 +385,20 @@ namespace NPCShortcuts
             {
                 yield return new Wait(RemoteEvents.AreaChanged);
             }
+        }
+
+        private sealed class NpcDbRoot
+        {
+            public List<NpcRecord> NPCs { get; set; }
+        }
+
+        private sealed class NpcRecord
+        {
+            public string Name { get; set; }
+            public string Ctrl { get; set; }
+            public string Alt { get; set; }
+            public string CtrlAlt { get; set; }
+            public List<string> Paths { get; set; }
         }
     }
 }

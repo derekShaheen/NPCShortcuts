@@ -1,0 +1,176 @@
+﻿// NPCShortcuts.npcs.json
+{
+  "NPCs": [
+    {
+      "Name": "Finn",
+      "Ctrl": "Currency Exchange (Cruel)",
+      "Alt": "Gamble",
+      "Paths": [
+        "Metadata/NPC/Four_Act1/Finn",
+        "Metadata/NPC/Four_Act1/FinnHoodedMentorInjured"
+      ]
+    },
+    {
+      "Name": "The Hooded One",
+      "Ctrl": "Identify All",
+      "Alt": "Refund Passives",
+      "Paths": [
+        "Metadata/NPC/Four_Act1/HoodedMentor",
+        "Metadata/NPC/Four_Act1/HoodedMentorAfterIronCount",
+        "Metadata/NPC/Four_Act1/HoodedMentorInjured",
+        "Metadata/NPC/Four_Act2/HoodedMentorCaravan",
+        "Metadata/NPC/Four_Act2/HoodedMentorReveal",
+        "Metadata/NPC/Four_Act2/HoodedMentorPostReveal",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampmentNearTimePortal",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampmentWater"
+      ]
+    },
+    {
+      "Name": "Renly",
+      "Ctrl": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Act1/Renly",
+        "Metadata/NPC/Four_Act1/RenlyAfterIronCount",
+        "Metadata/NPC/Four_Act1/RenlyIntro"
+      ]
+    },
+    {
+      "Name": "Una",
+      "Ctrl": "Disenchant",
+      "Alt": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Act1/Una",
+        "Metadata/NPC/Four_Act1/UnaAfterHealHoodedMentor",
+        "Metadata/NPC/Four_Act1/UnaAfterIronCount",
+        "Metadata/NPC/Four_Act1/UnaHoodedOneInjured"
+      ]
+    },
+    {
+      "Name": "Risu",
+      "Ctrl": "Currency Exchange (Cruel)",
+      "Alt": "Gamble",
+      "Paths": [
+        "Metadata/NPC/Four_Act2/RisuCaravan"
+      ]
+    },
+    {
+      "Name": "Risu",
+      "Alt": "Gamble",
+      "Paths": [
+        "Metadata/NPC/Four_Act2/RisuCouncil"
+      ]
+    },
+    {
+      "Name": "Shambrin",
+      "Ctrl": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Act2/MarakethTrader"
+      ]
+    },
+    {
+      "Name": "Zarka",
+      "Ctrl": "Disenchant",
+      "Alt": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Act2/MarakethMystic"
+      ]
+    },
+    {
+      "Name": "Alva",
+      "Alt": "Gamble",
+      "Paths": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampmentCapturedDoryani",
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampmentEntered",
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampmentNearTimePortal",
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampmentPast",
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampmentSunkenCityEntered",
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampmentZigguratKeyHeld",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Alva"
+      ]
+    },
+    {
+      "Name": "Doryani",
+      "Ctrl": "Identify All",
+      "Alt": "Buy / Sell",
+      "CtrlAlt": "Refund Atlas",
+      "Paths": [
+        "Metadata/NPC/Four_Act3/DoryaniEndgameTown",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Hideout/Doryani"
+      ]
+    },
+    {
+      "Name": "Oswald",
+      "Ctrl": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampment",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentNearTimePortal"
+      ]
+    },
+    {
+      "Name": "Servi",
+      "Ctrl": "Disenchant",
+      "Alt": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampment",
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampmentNearTimePortal"
+      ]
+    },
+    {
+      "Name": "Ange",
+      "Ctrl": "Currency Exchange",
+      "Alt": "Gamble",
+      "Paths": [
+        "Metadata/NPC/Hideout/Ange"
+      ]
+    },
+    {
+      "Name": "Atalui, Blood Priestess",
+      "Ctrl": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Endgame/Bloodpriests/BloodPriestFemale",
+        "Metadata/NPC/Hideout/BloodPriestFemale"
+      ]
+    },
+    {
+      "Name": "Dannig",
+      "Ctrl": "Expedition Map",
+      "Alt": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig",
+        "Metadata/NPC/Hideout/Dannig"
+      ]
+    },
+    {
+      "Name": "Rog",
+      "Ctrl": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Endgame/Expedition/Rog",
+        "Metadata/NPC/Hideout/Rog"
+      ]
+    },
+    {
+      "Name": "Tujen",
+      "Ctrl": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Endgame/Expedition/Tujen",
+        "Metadata/NPC/Hideout/Tujen"
+      ]
+    },
+    {
+      "Name": "Ketzuli, Architect of Time",
+      "Ctrl": "Disenchant",
+      "Alt": "Buy / Sell",
+      "Paths": [
+        "Metadata/NPC/Four_Endgame/Vaal/VaalTimeScientist",
+        "Metadata/NPC/Hideout/VaalTimeScientist"
+      ]
+    }
+  ]
+}
